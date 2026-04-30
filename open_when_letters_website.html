@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mom ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fdf6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 { margin-bottom: 10px; }
+
+    p.subtitle {
+      margin-bottom: 40px;
+      color: #777;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .locked {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .unlock {
+      animation: glow 1s ease-in-out 2, shake 0.4s ease;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 0px rgba(255,107,129,0); }
+      50% { box-shadow: 0 0 20px rgba(255,107,129,0.8); }
+      100% { box-shadow: 0 0 0px rgba(255,107,129,0); }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .letter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .letter-content {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 500px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+      z-index: 20;
+    }
+
+    .close {
+      margin-top: 20px;
+      background: #ff6b81;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 5;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💌 Open When...</h1>
+  <p class="subtitle">A few letters just for you, Mom ❤️</p>
+
+  <div class="container">
+    <div class="card" onclick="openLetter(0)">Open when you're tired</div>
+    <div class="card" onclick="openLetter(1)">Open when you feel unappreciated</div>
+    <div class="card" onclick="openLetter(2)">Open when you think I don't notice</div>
+    <div class="card" onclick="openLetter(3)">Open when you need motivation</div>
+    <div class="card locked" id="finalCard" onclick="openFinal()">🔒 Final Letter</div>
+  </div>
+
+  <div class="letter" id="letterBox">
+    <div class="letter-content" id="letterText"></div>
+  </div>
+
+  <script>
+    const opened = new Set();
+
+    const letters = [
+      `Mom,<br><br>
+      I know you get tired sometimes, even if you don't say it.
+      I just want you to know that everything you do never goes unnoticed.
+      You worked so hard for me and my sister, and I see it.
+      I carry that with me every day.
+      <br><br>
+      I love you ❤️`,
+
+      `Mom,<br><br>
+      If you ever feel like you're not appreciated, please remember this:
+      you are the reason we are where we are today.
+      Your sacrifices built everything for us.
+      <br><br>
+      I might not say it enough, but I truly appreciate you more than words can explain.
+      I love you so much ❤️`,
+
+      `Mom,<br><br>
+      Even when I stay quiet, I notice everything.
+      The little things, the big sacrifices, the love you give every day.
+      <br><br>
+      I'm going to work hard, not just for me, but to make you proud.
+      Because you deserve it more than anyone.
+      <br><br>
+      I love you ❤️`,
+
+      `Mom,<br><br>
+      I promise you this: I will work hard.
+      I will push myself.
+      I will do everything I can to build a future that makes you proud.
+      <br><br>
+      You gave me everything.
+      Now it's my turn to make it worth it.
+      <br><br>
+      I love you endlessly ❤️`
+    ];
+
+    function openLetter(index) {
+      opened.add(index);
+
+      document.getElementById('letterText').innerHTML = letters[index] + '<br><button class="close" onclick="closeLetter()">Close</button>';
+      document.getElementById('letterBox').style.display = 'flex';
+
+      checkUnlock();
+    }
+
+    function checkUnlock() {
+      if (opened.size === letters.length) {
+        const finalCard = document.getElementById('finalCard');
+        finalCard.classList.remove('locked');
+        finalCard.classList.add('unlock');
+        finalCard.innerText = '💖 Open Final Letter';
+      }
+    }
+
+    function openFinal() {
+      if (opened.size !== letters.length) return;
+
+      const finalMessage = `Mom,<br><br>
+      This is the most important one.<br><br>
+
+      I just want to tell you clearly:
+      I love you more than I ever say.
+
+      Everything you did for me and my sister means everything to me.
+      Your sacrifices, your patience, your strength... I see it all.
+
+      And I promise you this:
+      I will work hard.
+      I will become someone who makes you proud.
+
+      One day, I want you to look at me and feel that everything you did was worth it.
+
+      <br><br>
+      Thank you for everything, Mom ❤️`;
+
+      document.getElementById('letterText').innerHTML = finalMessage + '<br><button class="close" onclick="closeLetter()">Close</button>';
+      document.getElementById('letterBox').style.display = 'flex';
+
+      launchConfetti();
+    }
+
+    function closeLetter() {
+      document.getElementById('letterBox').style.display = 'none';
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
